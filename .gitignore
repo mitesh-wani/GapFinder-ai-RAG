@@ -1,0 +1,49 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+*.dist-info/
+*.sqlite3
+.venv/
+env/
+venv/
+ENV/
+
+# Environment / secrets — NEVER commit
+.env
+*.env.local
+
+# Node / frontend
+node_modules/
+/build/
+/dist/
+.next/
+out/
+
+# Frontend generated artefacts
+public/*.js.map
+public/*.css.map
+
+# Test / coverage
+.coverage
+htmlcov/
+.coverage.*
+.cache/
+.pytest_cache/
+
+# Archives
+*.tgz
+*.gz
+*.zip
+*.tar
+*.rar
