@@ -3,6 +3,9 @@
   "outputDirectory": "frontend/dist",
   "framework": "vite",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://YOUR_RENDER_BACKEND_URL.onrender.com/api/$1" }
+    {
+      "source": "/api/(.*)",
+      "destination": "https://gapfinder-backend-phqg.onrender.com/"
+    }
   ]
 }
