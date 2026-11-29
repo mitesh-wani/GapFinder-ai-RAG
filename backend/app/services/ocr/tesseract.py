@@ -13,22 +13,28 @@ import io
 import logging
 import os
 from pathlib import Path
-from PIL import Image
-import pytesseract
+
+try:
+    from PIL import Image
+    import pytesseract
+except ImportError:
+    Image = None
+    pytesseract = None
 
 from app.services.ocr.base import PageText
 
 logger = logging.getLogger("gapfinder")
 
-# Auto-detect Tesseract path on Windows
-_WINDOWS_PATHS = [
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe",
-    r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
-]
-for _p in _WINDOWS_PATHS:
-    if os.path.isfile(_p):
-        pytesseract.pytesseract.tesseract_cmd = _p
-        break
+# Auto-detect Tesseract path on Windows if pytesseract is available
+if pytesseract:
+    _WINDOWS_PATHS = [
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+        r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+    ]
+    for _p in _WINDOWS_PATHS:
+        if os.path.isfile(_p):
+            pytesseract.pytesseract.tesseract_cmd = _p
+            break
 
 
 class TesseractOcr:
@@ -43,6 +49,11 @@ class TesseractOcr:
         Render each PDF page to an image, then OCR with Tesseract.
         Runs synchronously (Tesseract is CPU-bound) but wrapped for async compat.
         """
+        if not Image or not pytesseract:
+            raise RuntimeError(
+                "Tesseract dependencies (Pillow, pytesseract) are not installed."
+            )
+
         import fitz  # PyMuPDF
 
         doc = fitz.open(stream=pdf_bytes, filetype="pdf")
