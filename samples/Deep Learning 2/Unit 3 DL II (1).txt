@@ -1,0 +1,435 @@
+Unit
+3
+
+Restricted Boltzmann
+Machines
+
+➢ Introduction to Restricted Boltzmann
+
+Course
+Content
+
+➢ Machines RBMs as Stochastic Neural Network
+➢ Unsupervised Learning with RBMs
+➢ Computing the gradient of the log likelihood
+➢ Motivation for Sampling
+
+Boltzmann Machines
+• A Boltzmann Machine (BM) is a stochastic recurrent neural
+
+network and an undirected probabilistic graphical model that learns
+the probability distribution of data. It was proposed by Geoffrey
+Hinton and Terry Sejnowski in 1985 and is based on concepts from
+statistical mechanics, particularly the Boltzmann distribution,
+which describes the probability of different energy states in a
+
+physical system.
+Unit 3 Restricted Boltzmann Machines
+
+3
+
+Boltzmann Machines
+• Unlike traditional neural networks that produce deterministic
+
+outputs, a Boltzmann Machine uses probabilistic (stochastic)
+neurons. Each neuron randomly switches between active (1) and
+
+inactive (0) states according to a probability distribution. This
+stochastic behavior enables the network to model uncertainty,
+discover hidden structures, and generate new data samples.
+
+Unit 3 Restricted Boltzmann Machines
+
+4
+
+Boltzmann Machines
+• Boltzmann Machines belong to the family of Energy-Based Models
+
+(EBMs), where learning aims to assign low energy to
+configurations that represent real data and high energy to unlikely
+
+configurations.
+
+Unit 3 Restricted Boltzmann Machines
+
+5
+
+Historical Background Boltzmann Machines
+• 1985: Geoffrey Hinton and Terry Sejnowski introduced the Boltzmann Machine.
+• Inspired by the Boltzmann distribution from statistical physics.
+
+• Became one of the earliest neural network models capable of learning internal
+representations without supervision.
+• Later inspired:
+•Restricted Boltzmann Machines (RBMs)
+•Deep Belief Networks (DBNs)
+•Deep Boltzmann Machines (DBMs)
+Unit 3 Restricted Boltzmann Machines
+
+6
+
+Boltzmann Machines
+• A graphical representation of an
+
+Boltzmann machine. Each undirected
+edge represents dependency. In this
+example there are 7 hidden units and
+
+3 visible units.
+
+Unit 3 Restricted Boltzmann Machines
+
+7
+
+Boltzmann Machines
+• It is a stochastic version of a Neural Network (N.N.).
+• Used for pattern recognition, pattern completion, etc.
+• B.M. uses probabilities to activate neurons.
+• Fully connected network with symmetric weights.
+
+Unit 3 Restricted Boltzmann Machines
+
+8
+
+How Boltzmann Machine Works
+
+Unit 3 Restricted Boltzmann Machines
+
+9
+
+How Boltzmann Machine Works
+Boltzmann Machines work by updating their neurons' states based on
+probability distributions. The process involves:
+1.Energy Function Calculation: The energy of a given state is computed
+using weights and biases associated with the neurons.
+2.Gibbs Sampling: Neurons are updated one by one using a probability
+distribution derived from the energy function.
+3.Training via Contrastive Divergence: The network learns optimal
+weights through iterative updates that minimize the difference
+between data-driven and model-driven distributions.
+4.Convergence to Equilibrium: Over multiple iterations, the network
+adjusts its parameters to model the underlying data distribution
+accurately.
+Unit 3 Restricted Boltzmann Machines
+
+10
+
+How Boltzmann Machine Works
+Step 1: Initialize Weights
+Decide the number of neurons.
+Randomly assign initial weights and biases.
+Randomly assign ON/OFF (binary) states to the neurons.
+
+Unit 3 Restricted Boltzmann Machines
+
+11
+
+How Boltzmann Machine Works
+Step 2: Energy-Based Output
+For each neuron, compute the input:
+
+Unit 3 Restricted Boltzmann Machines
+
+12
+
+Types of Boltzmann Machines
+• There are different variations of Boltzmann Machines, each designed for specific tasks:
+
+Unit 3 Restricted Boltzmann Machines
+
+13
+
+Applications of Boltzmann Machines
+
+Unit 3 Restricted Boltzmann Machines
+
+14
+
+Restricted Boltzmann Machine
+A Boltzmann Machine is an unsupervised generative neural network that models
+data using energy-based states with fully connected bidirectional neurons. Due to
+this, full connectivity training is computationally expensive and inefficient in
+practice.
+
+Unit 3 Restricted Boltzmann Machines
+
+15
+
+Restricted Boltzmann Machine
+A Restricted Boltzmann Machine (RBM) is a simplified version
+of the Boltzmann Machine designed to make training feasible.
+It consists of a visible layer and a hidden layer with no
+connections allowed between neurons within the same layer.
+
+RBMs learn latent features from unlabeled data and are widely
+used for representation learning and dimensionality reduction.
+Unit 3 Restricted Boltzmann Machines
+
+16
+
+Restricted Boltzmann Machine
+•RBM is an unsupervised, generative, energy-based model that learns a
+probability distribution over input data.
+•It has two layers only a visible (input) layer and a hidden (feature) layer
+with no intra-layer connections.
+•RBMs are trained using Contrastive Divergence, which is an efficient
+approximation to maximum likelihood learning.
+•They can discover latent features that explain correlations in the input data.
+•RBMs are commonly used in feature learning, collaborative filtering,
+dimensionality reduction and as building blocks of Deep Belief Networks
+(DBNs).
+Unit 3 Restricted Boltzmann Machines
+
+17
+
+How RBM Works
+•A Restricted Boltzmann Machine (RBM) is a generative stochastic neural
+network consisting of two layers a visible layer and a hidden layer. The term
+restricted means there are no connections within the same layer only
+between visible and hidden units.
+The image shows the two phases of a Restricted
+Boltzmann Machine (RBM).
+•During learning visible units receive training
+data and adjust weights with hidden units to
+model the data distribution.
+•During generating the trained RBM uses
+sampling between hidden and visible units to
+produce new data samples similar to the training
+data.
+
+Unit 3 Restricted Boltzmann Machines
+
+18
+
+RBM Architecture
+
+Unit 3 Restricted Boltzmann Machines
+
+How RBM Works
+
+19
+
+RBM Architecture
+
+Unit 3 Restricted Boltzmann Machines
+
+How RBM Works
+
+20
+
+RBM Architecture
+
+How RBM Works
+
+The learning process of an RBM aims to reduce the reconstruction error.
+This is achieved by iteratively updating the weights so that the
+reconstructed data becomes closer to the original data distribution.
+1. Reconstruction Error
+Reconstruction error is define by:
+
+The goal of learning is to minimize this error over successive training
+iterations by adjusting the weights W.
+Unit 3 Restricted Boltzmann Machines
+
+21
+
+RBM Architecture
+
+How RBM Works
+
+2. Forward Pass:
+This equation describes the forward pass of a Restricted Boltzmann Machine (RBM). Its
+purpose is to calculate the probability that a hidden neuron becomes active (1) when the
+visible input is given.
+
+Unit 3 Restricted Boltzmann Machines
+
+22
+
+RBM Architecture
+
+How RBM Works
+
+3. Backward Pass :
+This equation represents the backward pass (reconstruction step) of a Restricted Boltzmann
+Machine (RBM).
+The equation is:
+The purpose is to reconstruct the visible input from the hidden units.
+The probability that visible unit vi​ is ON, given the hidden-unit activations h.
+
+Unit 3 Restricted Boltzmann Machines
+
+23
+
+RBM Architecture
+
+How RBM Works
+
+So the complete process is:
+Original Input
+↓
+Visible Layer
+↓
+Forward Pass
+↓
+Hidden Layer
+↓
+Backward Pass
+↓
+Reconstructed Visible Layer
+
+Unit 3 Restricted Boltzmann Machines
+
+24
+
+RBM Architecture
+
+How RBM Works
+
+4. Joint Probability Distribution (Gibbs Distribution)
+
+Unit 3 Restricted Boltzmann Machines
+
+25
+
+RBM Architecture
+
+How RBM Works
+
+4. Joint Probability Distribution (Gibbs Distribution)
+
+Unit 3 Restricted Boltzmann Machines
+
+26
+
+RBM Architecture
+
+How RBM Works
+
+5. Generative Learning Perspective
+RBM performs reconstruction, not classification or regression. It does not map inputs to labels
+Instead, it learns the probability distribution of the input data Hence RBM is a generative model,
+unlike discriminative models used in classification.
+
+6. Error Minimization Using KL-Divergence
+Instead of using standard classification errors (like accuracy or mean squared error), generative
+models use Kullback–Leibler (KL) Divergence to measure the distance between two probability
+distributions.
+
+Unit 3 Restricted Boltzmann Machines
+
+27
+
+RBM Architecture
+
+Unit 3 Restricted Boltzmann Machines
+
+How RBM Works
+
+28
+
+RBM Architecture
+
+Unit 3 Restricted Boltzmann Machines
+
+How RBM Works
+
+29
+
+RBM Architecture
+
+How RBM Works
+
+7. Weight Update Rule (Contrastive Divergence)
+To reduce the KL-divergence RBM updates weights using:
+
+Unit 3 Restricted Boltzmann Machines
+
+30
+
+Constructive Divergence
+(Compare two things)
+
+Unit 3 Restricted Boltzmann Machines
+
+31
+
+Constructive Divergence
+Example
+
+Unit 3 Restricted Boltzmann Machines
+
+32
+
+Constructive Divergence
+Weight Updation
+
+Unit 3 Restricted Boltzmann Machines
+
+33
+
+KL Divergence
+
+Unit 3 Restricted Boltzmann Machines
+
+34
+
+Probability Distribution
+
+Unit 3 Restricted Boltzmann Machines
+
+35
+
+KL Divergence
+
+Unit 3 Restricted Boltzmann Machines
+
+36
+
+KL Divergence Example
+
+Unit 3 Restricted Boltzmann Machines
+
+37
+
+KL Divergence Example
+
+Unit 3 Restricted Boltzmann Machines
+
+38
+
+KL Divergence Example
+
+Unit 3 Restricted Boltzmann Machines
+
+39
+
+KL Divergence Example
+
+Unit 3 Restricted Boltzmann Machines
+
+40
+
+Numerical
+
+Unit 3 Restricted Boltzmann Machines
+
+41
+
+Numerical
+
+Unit 3 Restricted Boltzmann Machines
+
+42
+
+Numerical
+
+Unit 3 Restricted Boltzmann Machines
+
+43
+
+BM
+
+Thank You.
+
+

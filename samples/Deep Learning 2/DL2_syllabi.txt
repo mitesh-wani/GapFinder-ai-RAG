@@ -1,0 +1,21 @@
+Shri Ramdeobaba College of Engineering and Management, Nagpur Syllabus for Semester VII, B. TECH. Computer Science and Engineering (Data Science)
+Course Code: CDT7001
+L: 3 Hrs,
+T: 0 Hr,
+P: 0 Hr, Per Week
+Course: Deep Learning - II
+Total Credits: 03
+Course Objectives:
+1. To provide a deep understanding of how complex joint probability distributions are represented using Bayesian Networks (Directed) and Markov Networks (Undirected).
+2. To understand rules of independence, such as d-separation and local independencies, and how to perform causal and evidential reasoning within these structures.
+3. To introduce stochastic neural architectures like Restricted Boltzmann Machines (RBMs) and explain how they function as both graphical models and unsupervised learning tools.
+4. To develop proficiency in training advanced generative architectures, including Variational Autoencoders (VAEs) and Generative Adversarial Networks (GANs), through sampling techniques like Gibbs and Contrastive Divergence.
+Course Syllabus:
+Unit 1:
+Directed Graphical Models Recap of Probability Theory, Joint Distributions, representations of joint distribution, graphical representation of joint distribution, reasoning in a Bayesian network, Causal Reasoning. Evidential Reasoning, Independencies encoded by a Bayesian network (Case 1: Node and its parents), Independencies encoded by a Bayesian network (Case 2: Node and its non-parents), Independencies encoded by a Bayesian network (Case 3: Node and its descendants)
+Unit II:
+Markov Networks Markov Networks: Motivation, Factors in Markov Network, Local Independencies in a Markov Network, Using joint distributions for classification and sampling, concept of a latent variable.
+Unit III:
+Restricted Boltzmann Machines Introduction to Restricted Boltzmann Machines, RBMs as Stochastic Neural Networks, Unsupervised Learning with RBMs, Computing the gradient of thelog likelihood, Motivation for Sampling.
+Unit IV:
+Markov Chains Introduction to Markov Chains, Need of Markov Chains, Setting up a Markov Chain for RBMs, Training RBMs using Gibbs Sampling, Training RBMs using Contrastive Divergence.

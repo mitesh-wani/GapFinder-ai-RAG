@@ -1,0 +1,476 @@
+Deep
+Learning II
+
+Unit 1
+Deep Learning II
+
+Content
+
+Deep
+Learning II
+
+Directed Graphical Models Recap of Probability Theory,
+Joint Distributions,
+Representations of joint distribution,
+Graphical representation of joint distribution,
+Reasoning in a Bayesian network,
+Causal Reasoning,
+Evidential Reasoning,
+Independencies encoded by a Bayesian network (Case 1: Node and its parents),
+Independencies encoded by a Bayesian network (Case 2: Node and its nonparents),
+Independencies encoded by a Bayesian network (Case 3: Node and its
+descendants)
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Directed Graphical Models Recap of Probability
+Theory
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Bayesian Belief Network
+
+Deep
+Learning II
+
+• A Bayesian Belief Network (BBN), also called a Bayesian Network (BN), is a
+probabilistic graphical model that represents the relationships among random variables
+using a Directed Acyclic Graph (DAG). It helps us reason under uncertainty by
+calculating probabilities based on observed evidence.
+Structure of a Bayesian Belief Network
+A BBN consists of two main components:
+• Nodes (Variables):
+• Represent random variables or events.
+• Example: Rain, Sprinkler, Wet Grass.
+• Directed Edges (Arrows):
+• Show the dependency or causal relationship between variables.
+• The graph has no cycles, meaning you cannot return to the same node by following
+the arrows.
+
+Deep
+Learning II
+
+Question
+(i)
+
+Give the formula for Joint Probability Distribution
+based on given Bayesian network.
+
+(ii) Calculate the probability that in spite of the exam
+level being difficult, the student having a low IQ level and
+a low Aptitude Score, manages to pass the exam and
+secure admission to the university.
+iii) Calculate the probability that the student has a High
+IQ level and Aptitude Score, the exam being easy yet fails
+to pass and does not secure admission to the university.
+(iv) Identify Different types of reasoning exists in a
+Bayesian network. Explain each of the reasoning with the
+help of example related to the given example.
+(v) What is the probability that a student will get
+admission.
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Examples
+
+Deep
+Learning II
+
+Causal Reasoning (Cause→ Effect)
+•Everyday Life: "I forgot to put the milk back in the fridge this morning (Cause), so it is going to
+spoil by the time I get home (Effect)."
+•Business: "If we increase our advertising budget by 20% next quarter (Cause), our total sales volume
+will grow (Effect)."
+•Science/Nature: "The temperature dropped below 0°C tonight (Cause), which means the water pipes
+outside are going to freeze and potentially burst (Effect)."
+
+Evidential Reasoning (Effect→ Cause)
+•Everyday Life: "The ground outside is completely wet, and people are walking by with closed
+umbrellas (Evidence). It must have just rained (Inferred Cause)."
+•Medical/Diagnostic: "The patient presents with a high fever, a sore throat, and swollen lymph nodes
+(Evidence). They likely have a bacterial throat infection like strep (Inferred Cause)."
+•Forensics/Legal: "We found the suspect's fingerprints on the broken window frame (Evidence). This
+indicates that the suspect broke into the house through this window (Inferred Cause)."
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Calculate the Unnormalized Weights for All 8 States
+To find the unnormalized weight for any state, we
+multiply the corresponding weights from both
+tables:
+
+State (A,B,C)
+
+ϕ1​(A,B)
+
+ϕ2​(B,C)
+
+Calculation
+
+Unnormalized Weight
+
+0, 0, 0
+
+2
+
+4
+
+2X4
+
+8
+
+0, 0, 1
+
+2
+
+1
+
+2X1
+
+2
+
+0, 1, 0
+
+5
+
+3
+
+5X3
+
+15
+
+0, 1, 1
+
+5
+
+8
+
+5X8
+
+40
+
+1, 0, 0
+
+1
+
+4
+
+1X4
+
+4
+
+1, 0, 1
+
+1
+
+1
+
+1X1
+
+1
+
+1, 1, 0
+
+10
+
+3
+
+10X3
+
+30
+
+1, 1, 1
+
+10
+
+8
+
+10X8
+
+80
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Independencies encoded by a Bayesian
+network (Case 1: Node and its parents)
+
+Deep
+Learning II
+
+Once the parents are known, the node depends only on its parents and becomes independent of the rest
+of the network (except its descendants).
+
+Case 1: Node and its parents
+
+•Parents of Pass are:
+• Study Hours
+• Attendance
+Suppose you already know:
+•Study Hours = 8 hours/day
+•Attendance = 95%
+Now someone tells you
+•The student's favorite sport
+•Favorite color
+•Hostel room number
+These variables are non-descendants and do not directly influence Pass.
+They provide no extra information once Study Hours and Attendance are already known.
+
+Deep
+Learning II
+
+Independencies encoded by a Bayesian
+network (Case 2: Node and its non- parents),
+
+Deep
+Learning II
+
+In a Bayesian Network, a node does not directly depend on every other node in the network. It depends
+only on its parents.
+A node is conditionally independent of its non-parents, given its parents.
+
+Weather (A)
+/
+\
+/
+\
+Traffic (B) Road Work (C)
+\
+/
+\
+/
+Travel Time (D)
+|
+|
+Late to Office (E)
+
+Without Knowing the Parents
+Suppose you want to predict Travel Time (D).
+Someone tells you:
+•Weather is Rainy.
+Since rainy weather often increases traffic, you may think
+travel time will increase.
+So, Weather gives useful information when you do not know
+the parents.
+
+Relationships
+•Parents of Travel Time (D):
+• Traffic (B)
+• Road Work (C)
+•Non-Parents of Travel Time (D):
+• Weather (A)
+• Late to Office (E)
+
+Deep
+Learning II
+
+Now the Parents are Known
+Now suppose you already know:
+•Traffic = Heavy
+•Road Work = Yes
+These are the direct causes (parents) of Travel Time.
+Now someone again tells you:
+•Weather = Rainy
+Does this change your prediction?
+No.
+Why?
+Because the effect of rainy weather is already reflected
+in the Traffic condition. Once Traffic and Road Work
+are known, Weather provides no extra information
+about Travel Time.
+
+Study Habit (A)
+|
+▼
+Preparation (B) ───►
+\
+► Pass Exam (D) ───► Job Placement (E)
+/
+Attendance (C) ─────►
+
+Parents of Pass Exam (D)
+Deep
+•Preparation (B) , Attendance (C)
+Learning II
+Non-Parents
+•Study Habit (A) , Job Placement (E)
+Scenario
+Suppose you already know: Preparation = Excellent, Attendance = 95%
+Now someone tells you:
+•Study Habit = Good
+Will this change the probability that the student passes?
+No.
+Study Habit affects the exam result through Preparation. Since
+Preparation is already known, Study Habit adds no new information.
+Similarly, knowing whether the student later gets a job (Job Placement)
+does not help predict whether they passed the exam.
+Why Does This Happen?
+Parents are the direct causes of a node.
+Non-parent nodes influence the node indirectly,
+usually through the parents.
+Once the parents are observed, all indirect
+influences are already accounted for, so nonparent nodes provide no additional information.
+
+Deep
+Learning II
+
+Independencies encoded by a Bayesian
+network (Case 3: Node and its descendants)
+
+• A node is conditionally independent of all other non-descendant nodes
+given its parents.
+• Once the parents of a node are known, information from its descendants
+does not provide any additional information about the node.
+
+Independencies encoded by a Bayesian
+network (Case 3: Node and its descendants)
+Cloudy
+/
+\
+▼
+▼
+Sprinkler
+Rain
+\
+/
+▼
+▼
+Wet Grass
+│
+▼
+Slippery Road
+
+Deep
+Learning II
+
+Suppose we already know:
+•Whether it rained.
+•Whether the sprinkler was on.
+Then observing Slippery Road (a descendant of Wet Grass) gives no extra information
+about whether the grass is wet.
+Mathematically:
+
+This means Wet Grass is conditionally independent of its descendant (Slippery Road)
+once its parents are known.
+
+Example
+Rainfall
+│
+▼
+Crop Yield ───► Farmer Income
+│
+▼
+Fertilizer Usage
+
+Question
+Suppose the amount of Rainfall is already known.
+Does knowing the Fertilizer Usage change the prediction of Crop Yield?
+Answer
+No.
+Once the parent (Rainfall) is known, Crop Yield is independent of non-descendants.
+
+Deep
+Learning II
+
+Example
+Advertisement
+│
+▼
+Purchase Decision ───► Product Review
+│
+▼
+Delivery Time
+
+Question
+An e-commerce company already knows whether a customer saw the Advertisement.
+Will knowing the Delivery Time improve the prediction of the customer's Purchase Decision?
+
+Answer
+No.
+Given the parent (Advertisement), Purchase Decision becomes independent of non-descendants.
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+Example
+
+Deep
+Learning II
+
+Deep
+Learning II
+
+

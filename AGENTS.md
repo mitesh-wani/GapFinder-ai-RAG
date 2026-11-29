@@ -1,0 +1,7 @@
+- The spec files (spec.md, spec_phase2_3.md) are the source of truth. If something is unclear or conflicts, ASK before coding.
+- Work on one numbered task at a time. Do not build anything marked PHASE 2/3 or "out of scope" early.
+- Keep code simple and readable. No new libraries, services, or patterns that the spec does not list.
+- Secrets only in .env (git-ignored). Never print or commit keys.
+- Follow the skills: rag-guardrails, fastapi-conventions, react-ui-conventions, verify-task, quiz-grounding.
+- Do not guess external APIs (Sarvam, LLM provider). Read their current docs first.
+- Commit per task: "T<number>: <title>".

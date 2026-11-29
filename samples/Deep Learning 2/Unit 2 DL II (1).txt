@@ -1,0 +1,924 @@
+Unit 2
+Markov Networks
+
+Content
+• Markov Networks Motivation
+• Factors in Markov Network
+• Local Independencies in a Markov Network
+• Using joint distributions for classification and sampling
+• Concept of a latent variable
+
+Factors in Markov Network
+• A factor is a mathematical function that assigns a non-negative value
+to every possible combination of variables.
+• It indicates how compatible or likely a particular combination of
+variable values is.
+• A factor does not represent a probability by itself. Instead, it gives a
+score (weight) indicating how compatible the variable values are.
+These scores are later normalized to obtain probabilities.
+
+Why Do We Need Factors?
+• Consider two variables:
+• Rain (R)
+• Wet Grass (W)
+
+• In a Bayesian Network, we define
+But in a Markov Network, there is no direction (no parent or child).
+Instead, we simply specify how compatible the values of Rain and Wet Grass are.
+Rain
+
+Wet Grass
+
+Factor Value
+
+Yes
+
+Yes
+
+8
+
+Yes
+
+No
+
+1
+
+No
+
+Yes
+
+2
+
+No
+
+No
+
+6
+
+They simply indicate preference:
+•Rain = Yes and Wet Grass = Yes → highly compatible (8)
+•Rain = Yes and Wet Grass = No → unlikely (1)
+
+Example 1 φ₁(A, B)
+A
+/\
+B D
+\/
+C
+
+φ₂(B, C)
+
+φ₄(D, A)
+
+φ₃(C, D)
+
+A B
+
+φ₁
+
+B C
+
+φ₂
+
+C
+
+D
+
+φ₃
+
+D
+
+A
+
+φ₄
+
+0 0
+
+2
+
+0 0
+
+2
+
+0
+
+0
+
+2
+
+0
+
+0
+
+2
+
+0
+
+1
+
+1
+
+0 1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+1
+
+1 0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+1
+
+2
+
+1 1
+
+2
+
+1
+
+1
+
+2
+
+1
+
+1
+
+2
+
+Conti..
+
+A
+
+D
+
+Product
+
+0
+
+0
+
+4
+
+0
+
+1
+
+1
+
+1
+
+0
+
+4
+
+1
+
+1
+
+4
+
+Total
+=4+1+4+4
+=13
+
+Conti..
+A
+
+B
+
+C
+
+D
+
+φ₁
+
+φ₂
+
+φ₃
+
+φ₄
+
+Product
+
+0
+
+0
+
+0
+
+0
+
+2
+
+2
+
+2
+
+2
+
+16
+
+0
+
+0
+
+0
+
+1
+
+2
+
+2
+
+1
+
+1
+
+4
+
+0
+
+0
+
+1
+
+0
+
+2
+
+1
+
+1
+
+2
+
+4
+
+0
+
+0
+
+1
+
+1
+
+2
+
+1
+
+2
+
+1
+
+4
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+2
+
+2
+
+4
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+2
+
+1
+
+2
+
+4
+
+0
+
+1
+
+1
+
+1
+
+1
+
+2
+
+2
+
+1
+
+4
+
+1
+
+0
+
+0
+
+0
+
+1
+
+2
+
+2
+
+1
+
+4
+
+1
+
+0
+
+0
+
+1
+
+1
+
+2
+
+1
+
+2
+
+4
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+2
+
+2
+
+4
+
+1
+
+1
+
+0
+
+0
+
+2
+
+1
+
+2
+
+1
+
+4
+
+1
+
+1
+
+0
+
+1
+
+2
+
+1
+
+1
+
+2
+
+4
+
+1
+
+1
+
+1
+
+0
+
+2
+
+2
+
+1
+
+1
+
+4
+
+1
+
+1
+
+1
+
+1
+
+2
+
+2
+
+2
+
+2
+
+16
+
+Conti..
+
+Example 2
+
+1
+2
+3
+
+1
+
+A
+
+B
+
+C
+
+ϕ1​(A,B)
+
+ϕ2​(B,C)
+
+Unnormalized Probability P~(A,B,C)
+
+0
+
+0
+
+0
+
+2
+
+3
+
+2X3 = 6
+
+0
+
+0
+
+1
+
+2
+
+1
+
+2X1 = 2
+
+0
+
+1
+
+0
+
+1
+
+2
+
+1X2 = 2
+
+0
+
+1
+
+1
+
+1
+
+5
+
+1X5 = 5
+
+1
+
+0
+
+0
+
+1
+
+3
+
+1X3 = 3
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1X1 = 1
+
+1
+
+1
+
+0
+
+4
+
+2
+
+4X2 = 8
+
+1
+
+1
+
+1
+
+4
+
+5
+
+4X5 = 20
+
+2
+
+3
+
+Components of a Markov Network
+Component
+
+Meaning
+
+Nodes
+
+Random variables
+
+Edges
+
+Undirected dependencies
+
+Clique
+
+Fully connected subset of nodes
+
+Potential Function
+
+Compatibility score of variables
+
+Partition Function (Z)
+
+Normalizes probabilities
+
+Bayesian Network vs Markov Network
+Bayesian Network
+
+Markov Network
+
+Directed graph
+
+Undirected graph
+
+Uses CPTs
+
+Uses Potential Functions
+
+Parent → Child
+
+Neighbor ↔ Neighbor
+
+Represents causal relationships
+
+Represents symmetric relationships
+
+Factorization using conditional probabilities
+
+Factorization using clique potentials
+
+Applications
+Application
+
+Nodes Represent
+
+Why Use a Markov Network?
+
+Image Segmentation
+
+Pixels
+
+Neighboring pixels usually belong to the same object.
+
+Medical Diagnosis
+
+Symptoms and diseases
+
+Models relationships among symptoms and diseases for diagnosis.
+
+Computer Vision
+
+Image regions
+
+Improves object detection and scene understanding.
+
+NLP
+
+Words or labels
+
+Captures dependencies between neighboring words or labels.
+
+Social Networks
+
+People
+
+Models influence and relationships between connected users.
+
+Recommendation Systems
+
+Users or products
+
+Learns relationships among items to suggest relevant
+recommendations.
+
+Bioinformatics
+
+Genes and proteins
+
+Represents complex biological interactions.
+
+Sensor Networks
+
+Sensors
+
+Exploits spatial relationships to improve monitoring accuracy.
+
+Example
+A —— B —— C —— D
+|
+|
+F
+E
+
+For node B
+1.List neighbors.
+2.List non-neighbors.
+3.Write the Local Markov Property.
+
+Example
+A
+/ \
+B---C
+| |
+D---E
+
+•List the neighbors of node C.
+•Identify the non-neighbors of C.
+•Write the Local Markov Property for C.
+•Identify the Markov Blanket of C.
+•Is node D independent of C given its neighbors? Justify.
+
+Using joint distributions for classification and
+sampling
+
+Using joint distributions for classification and
+sampling
+
+Example
+
+Phrase (Sequence)
+
+Count
+
+“waste” (as start word X_1)
+
+40
+
+“waste of”
+
+30
+
+“waste of time”
+
+24
+
+“of time”
+
+50
+
+“of time and”
+
+35
+
+“time and”
+
+60
+
+“time and money”
+
+18
+
+P(X1, X2, X3, X4, X5) = P(X1) P(X2 | X1) P(X3|X1, X2) P(X4 |X2, X3) P(X5|X3, X4)
+P(waste, of, time, and, money) = P(waste) X P(of|waste) X P(time|waste,of) X P(and|of,time)
+X P(money|time, and)
+
+Example -Sampling
+
+Example: Joint Distribution for Classification and Sampling
+
+Part A – Classification
+1. Find the probability that a patient has the disease.
+2. Find the probability that a patient has a fever.
+3. Calculate P(Disease=Yes∣Fever=Yes).
+4. A patient comes to the hospital with a fever.
+Classify whether the patient is likely to have the
+disease or not.
+
+Part B – Sampling
+Using the same joint distribution, generate five samples using the
+following random numbers: 0.08, 0.34, 0.57, 0.81, 0.95
+After generating the samples,
+1.Count how many sampled patients have the disease.
+2.Estimate the probability of disease from the generated samples.
+3.Compare it with the theoretical probability.
+
+Concept of a latent variable
+• A latent variable is a variable that cannot be directly observed or
+measured, but its existence is inferred from other variables that we
+can observe. It is often called a hidden variable because it influences
+the observed data without being explicitly visible.
+• A latent variable (also known as a hidden, underlying, or
+unobservable variable) is a concept or feature that cannot be directly
+measured or observed, but is instead inferred mathematically from
+other variables that can be directly measured (known as observed or
+manifest variables).
+
+Concept of a latent variable
+
+Observed:
+Math = 85
+Science = 80
+English = 82
+Hidden:
+Intelligence
+The latent variable explains the correlation among all three scores.
+
+Concept of a latent variable
+
+Motivation and Need of Latent Variable
+1. Modeling Abstract Constructs (Psychology & Social Sciences)
+Many of the most important concepts in human behavior cannot be measured with a
+physical ruler or digital sensor.
+•The Problem: How do you directly measure "intelligence," "anxiety," "quality of life," or
+"brand loyalty"? You can't.
+•The Latent Variable Solution: You assume the abstract construct exists as a hidden
+latent variable (z). You then ask several observable survey/test questions (x1, x2, x3). If
+one underlying factor explains why a person scores high on math, verbal, and spatial tests
+simultaneously, that latent factor represents their g-factor (general intelligence).
+
+Motivation and Need of Latent Variable
+2. Dimensionality Reduction & Information Compression (Machine Learning)
+High-dimensional data (like high-resolution images or dense text embeddings) is
+computationally expensive, noisy, and redundant.
+•The Problem: A single 1024 X 1024 grayscale image has over 1,000,000 pixel
+dimensions. However, pixels are not independent—they form coherent shapes like
+faces, cars, or trees.
+•The Latent Variable Solution: Rather than processing 1,000,000 raw pixels,
+models like Variational Autoencoders (VAEs) or Factor Analysis compress the data
+down into a low-dimensional latent space (e.g., 32 or 64 continuous latent
+variables). These latent dimensions capture the meaningful semantics—such as face
+rotation, lighting, or facial expression—ignoring raw pixel noise.
+
+Motivation and Need of Latent Variable
+3. Generative Modeling & Data Synthesis (AI & Generative Models)
+If you want an AI to generate new realistic images, text, or audio, you cannot just
+memorize existing data. You need a way to sample new, plausible ideas.
+•The Problem: How do you sample a new valid face from scratch without copying a
+real photograph?
+
+•The Latent Variable Solution: Latent variables provide a structured "map" or
+coordinate space of possibilities.
+1.Pick a random point z from a simple standard distribution (e.g., standard normal
+N(0, I)).
+2.Pass z through a decoder network P(X | z}).
+3.The network maps that point to a brand-new, photorealistic output X.
+
+Motivation and Need of Latent Variable
+4. Handling Missing Data, Noise, and Measurement Error (Statistics)
+Real-world sensors and human data collection are notoriously noisy and incomplete.
+•The Problem: Every physical sensor or survey has error ($e$). If you rely solely
+on raw measurements, your model will overfit to measurement noise.
+•The Latent Variable Solution: Latent models explicitly separate true signal from
+measurement noise:
+Observed Measurement (X) = Factor Loading λ X Latent Variable Z) + Error(e)
+True Signal
+
+Noise
+
+By filtering out e, you get a cleaner, more accurate mathematical representation of
+the phenomenon.
+
+Graphical Representation of Latent Variable
+•Circles or Ellipses: Stand for latent (hidden, unmeasured) variables or factors.
+
+•Squares or Rectangles: Stand for observed (measured, manifest) variables or indicators.
+•Single-headed Arrows (→): Show a direct regression effect or causal path from one variable to another.
+•Double-headed Arrows (→): Show a covariance or correlation between two variables.
+
+

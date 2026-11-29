@@ -1,0 +1,8 @@
+Unit 1: Process Management
+- CPU Scheduling Algorithms
+- Process Synchronization and Deadlocks
+
+Unit 2: Memory Management
+- Paging and Segmentation
+- Page Replacement Algorithms
+- Virtual Memory Concepts

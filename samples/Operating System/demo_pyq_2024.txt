@@ -1,0 +1,6 @@
+MAY 2024 EXAMINATION
+SUBJECT: OPERATING SYSTEMS
+
+Q1. Explain the Least Recently Used (LRU) Page Replacement Algorithm with reference string: 7, 0, 1, 2, 0, 3, 0, 4. [10]
+Q2. Explain Shortest Job First (SJF) scheduling and compare preemptive vs non-preemptive SJF. [10]
+Q3. What is Semaphore? Explain how semaphores solve the critical section problem. [5]

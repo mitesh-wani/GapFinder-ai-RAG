@@ -1,0 +1,403 @@
+Course Code : CDT 401
+
+MXNW/RW – 25 / 1055
+
+Seventh Semester B. Tech. ( Computer Science and Engineering )
+(Data Science) Examination
+DEEP
+
+LEARNING – II
+
+Time : 3 Hours ]
+
+[ Max. Marks : 60
+
+Instructions to Candidates :—
+(1)
+(2)
+(3)
+
+1.
+
+(a)
+
+All questions carry marks as indicated against them.
+Assume suitable data wherever necessary.
+Illustrate your answer wherever necessary with the help of neat sketches.
+
+Consider the Bayesian Network shown below with the following
+variables :
+
+)
+
+D : Difficulty of the course.
+
+)
+
+I : Intelligence of the student.
+
+)
+
+S : SAT score.
+
+)
+
+G : Grade obtained.
+
+)
+
+C : Class participation.
+
+MXNW/RW-25 / 1055
+
+Contd.
+
+)
+
+L : Letter of recommendation.
+(i)
+
+Write the factorization of the joint distribution
+P (C , D , I , G , S , L) based on this network and define
+the semantics of Network.
+
+(ii) Using BN, determine whether the following conditional
+independencies hold and why :
+(a) D
+
+I|G
+
+(b) C
+
+S|L
+
+(c) C
+
+D|L
+
+(iii) Explain how observing L (letter of recommendation) could
+create dependencies among its parent variables. 5(CO1)
+
+2.
+
+(b)
+
+Construct a Bayesian Network for a disease diagnosis system (e. g., Flu,
+Fever, Cough). Identify independencies and explain how the network reduces
+computations. How would you use causal reasoning in a Bayesian Network
+to analyze the effect of introducing a new drug in patient recovery ?
+5(CO1)
+
+(a)
+
+A software project team has five entities :
+)
+
+E1 : Software Developer
+
+)
+
+E2 : Data Scientist
+
+)
+
+E3 : Project Manager
+
+)
+
+E4 : QA Engineer
+
+)
+
+E5 : Client
+
+The interaction patterns are as follows :
+)
+
+Software Developer (E1) – Data Scientist (E2) work closely
+on model development.
+
+)
+
+Data Scientist (E2) – Project Manager (E3) collaborate for
+planning.
+
+)
+
+Project Manager (E3) – QA Engineer (E4) coordinate during
+testing.
+
+MXNW/RW-25 / 1055
+
+2
+
+Contd.
+
+)
+
+QA Engineer (E4) – Client (E5) interact for client feedback.
+
+)
+
+Client (E5) – Software Developer (E1) communicate for requirement
+clarifications.
+
+)
+
+Software Developer (E1) – QA Engineer (E4) rarely interact
+(no direct connection).
+
+)
+
+Data Scientist (E2) – Client (E5) never interact (no direct
+connection).
+
+Each entity can either understand by requirements correctly (0) or hold a
+misconception (1).
+
+(b)
+
+3.
+
+(a)
+
+(1)
+
+Based on the given interaction patterns, suggest a suitable Markov
+Network structure and define the semantics.
+
+(2)
+
+Identify the maximal cliques in your network.
+
+(3)
+
+Write the factorized joint distribution using clique potentials.
+
+(4)
+
+Represent joint distribution to show the independencies exist in
+the network.
+
+(5)
+
+Explain briefly how evidence that the Client (E5) has a
+misconception would influence other entities through your network.
+6(CO1)
+
+In a medical diagnosis system modeled using a Markov Network, latent
+variables represent underlying health conditions that are not directly observed
+but influence observable symptoms (e.g., fever, cough, fatigue). Explain the
+role of these latent variables in the network. Further, illustrate how the
+joint distribution over symptoms and latent conditions can be used :
+(a)
+
+To classify whether a patient is likely to have a specific disease,
+and
+
+(b)
+
+To perform sampling in order to generate possible symptom
+patterns for patients.
+4(CO1)
+
+Define a Restricted Boltzmann Machine (RBM) with :
+)
+
+Visible variables : V = {v1 , v2 , ... , v m }, each binary (0 or 1).
+
+MXNW/RW-25 / 1055
+
+3
+
+Contd.
+
+)
+
+Hidden variables : H = {h1 , h2 , ... , h n }, each binary (0 or 1).
+
+Pairwise Factors :
+v1, h1
+00
+01
+10
+11
+
+ϕ 11
+20
+3
+5
+10
+
+v1, h2
+00
+01
+10
+11
+
+ϕ 12
+6
+20
+10
+2
+
+v2 , h1
+00
+01
+10
+11
+
+ϕ 21
+3
+1
+2
+10
+
+v2 , h2
+00
+01
+10
+11
+
+ϕ 22
+2
+1
+10
+1
+
+Unary Factors :
+
+4.
+
+(a)
+
+ψ 1 (v1)
+
+ψ 2 (v2)
+
+ε 1 (h1)
+
+ε 2 (h2)
+
+0u1
+1 u 30
+
+0 u1
+1 u 100
+
+0u1
+1 u 100
+
+0u1
+1 u 10
+
+(1)
+
+Derive the expression for P(V, H) in terms of the factors for
+the RBM with N x M variable.
+
+(2)
+
+Compute
+the
+joint
+probability
+distribution
+for
+the
+configuration :
+P(V = <v1 = 0 , v2 = 1> , H = <h1 = 1 , h2>) using the given factor
+values.
+
+(3)
+
+Find the expression for the partition function Z.
+
+(4)
+
+Compute the marginal probability P(v1 = 1 , v2 = 0).
+
+(5)
+
+Briefly explain how this model could be used for generation
+of visible variables (sampling V given hidden states H). 10(CO2)
+
+Consider the Markov chain with 3 states S = {1 , 2 , 3}, that has the following
+transition matrix :
+
+(a)
+
+Draw the state transition diagram for this chain.
+
+(b)
+
+If we know P(X1 = 1) = P(X1 = 2) = 1/4,
+find P(X1 = 3 , X2 = 2 , X3 = 1).
+
+MXNW/RW-25 / 1055
+
+4
+
+5(CO3)
+Contd.
+
+5.
+
+6.
+
+(b)
+
+Describe how a Restricted Boltzmann Machine (RBM) is trained using Gibbs
+Sampling, explaining the roles of visible and hidden units, how the process
+of Gibbs sampling alternates between these units to generate samples and
+how the obtained samples are used to approximate the gradient of the
+log-likelihood for updating the model parameters.
+5(CO3)
+
+(a)
+
+Illustrate the structure of a Variational Autoencoder (VAE) from a neural
+network perspective. Clearly describe the roles of the encoder, latent space
+(z) and decoder.
+5(CO3)
+
+(b)
+
+Explain the concept behind autoregressive density estimation. Explain how NADE
+uses a neural network to parameterize each conditional distribution. How
+does NADE address the problem of modeling high-dimensional probability
+distributions ?
+5(CO3)
+
+(a)
+
+Discuss the implementation of Generative Adversarial Networks (GANs) with
+suitable examples, how they can be applied to –
+
+(b)
+
+(i)
+
+Image generation and
+
+(ii)
+
+Data augmentation task.
+
+5(CO4)
+
+Explain the “adversarial relationship” in (GANs) by illustrating how the generator
+and discriminator improve each other during training and justify why the
+discriminator is considered a discriminative model by describing the function
+it attempts to optimize.
+5(CO4)
+
+D
+
+MXNW/RW-25 / 1055
+
+5
+
+155
+
+

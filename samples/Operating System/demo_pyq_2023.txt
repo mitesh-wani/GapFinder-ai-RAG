@@ -1,0 +1,6 @@
+DECEMBER 2023 EXAMINATION
+SUBJECT: OPERATING SYSTEMS
+
+Q1. Explain Round-Robin and FCFS CPU Scheduling algorithms with Gantt chart examples. [10]
+Q2. What is Paging? Explain address translation in paging with a neat diagram. [10]
+Q3. Describe Belady's anomaly with an example using FIFO page replacement algorithm. [5]
